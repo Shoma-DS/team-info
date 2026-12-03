@@ -13,12 +13,16 @@ import re
 import sys
 import time
 import uuid
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 ROOT_MARKERS = ("AGENTS.md", ".dev-mode")
-JST = ZoneInfo("Asia/Tokyo")
+try:
+    JST = ZoneInfo("Asia/Tokyo")
+except ZoneInfoNotFoundError:
+    # Windows Python may not ship the IANA tz database unless tzdata is installed.
+    JST = timezone(timedelta(hours=9), name="JST")
 
 
 def find_repo_root() -> pathlib.Path:
